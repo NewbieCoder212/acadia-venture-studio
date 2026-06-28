@@ -143,7 +143,7 @@ export const fr: Translation = {
   submitBtn: "Envoyer le message",
   sendingBtn: "Envoi…",
   successTitle: "Message envoyé!",
-  successSub: "Merci de nous avoir contactés. Jay vous répondra sous peu.",
+  successSub: "Merci de nous avoir contactés. Un membre de l'équipe vous répondra sous peu.",
   backBtn: "Envoyer un autre message",
 
   footerLoc: "Dieppe, Nouveau-Brunswick",
