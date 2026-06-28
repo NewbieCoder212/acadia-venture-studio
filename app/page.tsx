@@ -80,6 +80,7 @@ export default function LandingPage() {
   const [lang, setLang] = useState<"en" | "fr">("en");
   const [scrolled, setScrolled] = useState(false);
   const [formState, setFormState] = useState<"idle" | "sending" | "success">("idle");
+  const [formError, setFormError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -99,6 +100,7 @@ export default function LandingPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormState("sending");
+    setFormError(null);
     try {
       const fd = new FormData();
       fd.append("name", formData.name);
@@ -108,10 +110,12 @@ export default function LandingPage() {
       fd.append("message", formData.message);
       const result = await sendContactEmail(fd);
       if (!result.success) {
+        setFormError(result.error ?? "Something went wrong. Please try again.");
         setFormState("idle");
         return;
       }
-    } catch {
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : "Network error. Please try again.");
       setFormState("idle");
       return;
     }
@@ -968,6 +972,21 @@ export default function LandingPage() {
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   />
                 </div>
+                {formError && (
+                  <div
+                    style={{
+                      background: "rgba(220,38,38,0.06)",
+                      border: "1px solid rgba(220,38,38,0.25)",
+                      borderRadius: "10px",
+                      padding: "12px 16px",
+                      fontSize: "13px",
+                      color: "#b91c1c",
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    {formError}
+                  </div>
+                )}
                 <button
                   type="submit"
                   disabled={formState === "sending"}
