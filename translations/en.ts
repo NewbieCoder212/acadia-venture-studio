@@ -141,7 +141,7 @@ export const en = {
   submitBtn: "Send Message",
   sendingBtn: "Sending…",
   successTitle: "Message sent!",
-  successSub: "Thanks for reaching out. Jay will get back to you shortly.",
+  successSub: "Thanks for reaching out. Somebody from the Team will get back to you shortly.",
   backBtn: "Send another message",
 
   footerLoc: "Dieppe, New Brunswick",
